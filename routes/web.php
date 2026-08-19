@@ -16,9 +16,11 @@ use Illuminate\Support\Facades\Route;
 Route::controller(UserController::class)->group(function(){
     Route::get('/','index');
     Route::get('/register','register');
-    Route::get('/login','login');
+    Route::get('/login','login')->name('login');
     Route::post('/create','create');
     Route::post('/checkLogin','checkLogin');
-    Route::get('/admin','admin');
     Route::get('/logout','logout');
+});
+Route::middleware('auth')->group(function(){
+    Route::get('/admin',[UserController::class,'admin']);
 });

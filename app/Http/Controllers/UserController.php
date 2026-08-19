@@ -11,6 +11,9 @@ use Illuminate\Support\Facades\Hash;
 class UserController extends Controller
 {
     public function admin(){
+        if(auth()->user()->role!='admin'){
+            return redirect('/login');
+        }
         return view('admin.dashboard');
     }
     public function index()
