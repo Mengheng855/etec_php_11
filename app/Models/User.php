@@ -6,7 +6,7 @@ use Illuminate\Notifications\Notifiable;
 class User extends Authenticatable {
     use HasFactory, Notifiable;
     protected $table = 'tbl_users';
-    protected $fillable = ['name', 'email', 'password'];
+    protected $fillable = ['name', 'email', 'password','role'];
     public function categories() {
         return $this->hasMany(Category::class);
     }
@@ -21,5 +21,25 @@ class User extends Authenticatable {
     }
     public function banners() {
         return $this->hasMany(Banner::class);
+    }
+    public function getJWTIdentifier()
+    {
+        return $this->getKey();
+    }
+
+    /**
+     * Data we want inside JWT payload
+     */
+    public function getJWTCustomClaims()
+    {
+        return [
+            'name'  => $this->name,
+            'email' => $this->email,
+            'role'  => $this->role,
+        ];
+    }
+    public function refreshTokens()
+    {
+        return $this->hasMany(RefreshToken::class);
     }
 }
