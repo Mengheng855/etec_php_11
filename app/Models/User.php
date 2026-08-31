@@ -3,7 +3,9 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
-class User extends Authenticatable {
+use PHPOpenSourceSaver\JWTAuth\Contracts\JWTSubject;
+
+class User extends Authenticatable implements JWTSubject {
     use HasFactory, Notifiable;
     protected $table = 'tbl_users';
     protected $fillable = ['name', 'email', 'password','role'];
@@ -26,7 +28,6 @@ class User extends Authenticatable {
     {
         return $this->getKey();
     }
-
     /**
      * Data we want inside JWT payload
      */

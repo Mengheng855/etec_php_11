@@ -13,7 +13,7 @@ return new class extends Migration
 
             // Which user owns this token
             $table->foreignId('user_id')
-                ->constrained()
+                ->constrained('tbl_users')
                 ->onDelete('cascade');
 
             // The refresh token

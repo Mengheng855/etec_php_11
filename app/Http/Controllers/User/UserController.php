@@ -8,5 +8,12 @@ use App\Models\User;
 
 class UserController extends Controller
 {
-    //
+    public function user()
+    {
+        $user = User::all();
+        return response()->json([
+            'msg' => "get data success",
+            'data' => $user,
+        ],200);
+    }
 }
