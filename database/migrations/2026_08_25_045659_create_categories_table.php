@@ -10,8 +10,8 @@ return new class extends Migration
     {
         Schema::create('tbl_categories', function (Blueprint $table) {
             $table->id();
-            $table->string('cate_name', 50);
-            $table->foreignId('user_id')->constrained('tbl_users');
+            $table->string('cate_name', 50)->unique()->nullable(false);
+            $table->foreignId('user_id')->constrained('tbl_users')->nullable(false);
             $table->timestamps();
         });
     }

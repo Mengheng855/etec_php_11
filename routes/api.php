@@ -3,6 +3,7 @@
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\Categories\CategoryController;
 use App\Http\Controllers\User\UserController;
 
 /*
@@ -24,5 +25,11 @@ Route::prefix('auth')->controller(AuthController::class)->group(function () {
 Route::middleware(['auth:api','admin'])->group(function () {
     Route::controller(UserController::class)->group(function () {
         Route::get('/users','user');
+    });
+    Route::controller(CategoryController::class)->group(function () {
+        Route::get('/categories','category');
+        Route::post('/add-category','createCategory');
+        Route::post('/update-category/{id}','updateCategory');
+        Route::delete('/delete-category/{id}','deleteCategory');
     });
 });
