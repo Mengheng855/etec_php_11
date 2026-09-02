@@ -1,66 +1,331 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# E-Commerce API Documentation
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Base URL: `/api`
 
-## About Laravel
+All routes (except `/auth/*`) require authentication with a Bearer Token.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+---
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## 1. Authentication
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+### Register
+- **Endpoint**: `/auth/register`
+- **Method**: `POST`
+- **Description**: Register a new user.
 
-## Learning Laravel
+**Request Body:**
+```json
+{
+  "name": "string (required, max:255)",
+  "email": "string (required, email, max:255)",
+  "password": "string (required, min:8)"
+}
+```
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+**Response (201 Created):**
+```json
+{
+  "message": "User created successfully",
+  "user": {
+    "id": 1,
+    "name": "...",
+    "email": "...",
+    "created_at": "...",
+    "updated_at": "..."
+  }
+}
+```
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+### Login
+- **Endpoint**: `/auth/login`
+- **Method**: `POST`
+- **Description**: Authenticate a user and return a token.
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+**Request Body:**
+```json
+{
+  "email": "string (required, email)",
+  "password": "string (required, min:8)"
+}
+```
 
-## Laravel Sponsors
+**Response (200 OK):**
+```json
+{
+  "access_token": "...",
+  "refresh_token": "...",
+  "token_type": "bearer"
+}
+```
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+**Error Response (401 Unauthorized):**
+```json
+{
+  "message": "Invalid email or password"
+}
+```
 
-### Premium Partners
+---
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[WebReinvent](https://webreinvent.com/)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Jump24](https://jump24.co.uk)**
-- **[Redberry](https://redberry.international/laravel/)**
-- **[Active Logic](https://activelogic.com)**
-- **[byte5](https://byte5.de)**
-- **[OP.GG](https://op.gg)**
+## 2. Users
 
-## Contributing
+### Get All Users
+- **Endpoint**: `/users`
+- **Method**: `GET`
+- **Headers**: `Authorization: Bearer {token}`
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+**Response (200 OK):**
+```json
+{
+  "msg": "get data success",
+  "data": [
+    {
+      "id": 1,
+      "name": "...",
+      "email": "..."
+    }
+  ]
+}
+```
 
-## Code of Conduct
+---
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+## 3. Categories
 
-## Security Vulnerabilities
+### Get Categories
+- **Endpoint**: `/categories`
+- **Method**: `GET`
+- **Headers**: `Authorization: Bearer {token}`
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+**Response (200 OK):**
+```json
+{
+  "msg": "get data success",
+  "data": [
+    {
+      "id": 1,
+      "cate_name": "...",
+      "user_id": 1
+    }
+  ]
+}
+```
 
-## License
+### Add Category
+- **Endpoint**: `/add-category`
+- **Method**: `POST`
+- **Headers**: `Authorization: Bearer {token}`
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+**Request Body:**
+```json
+{
+  "name": "string (required, unique)"
+}
+```
+
+**Response (201 Created):**
+```json
+{
+  "message": "Category created successfully",
+  "category": {
+    "id": 1,
+    "cate_name": "...",
+    "user_id": 1
+  }
+}
+```
+
+### Update Category
+- **Endpoint**: `/update-category/{id}`
+- **Method**: `POST`
+- **Headers**: `Authorization: Bearer {token}`
+
+**Request Body:**
+```json
+{
+  "name": "string (required, unique)"
+}
+```
+
+**Response (200 OK):**
+```json
+{
+  "message": "Category updated successfully",
+  "category": { ... }
+}
+```
+
+### Delete Category
+- **Endpoint**: `/delete-category/{id}`
+- **Method**: `DELETE`
+- **Headers**: `Authorization: Bearer {token}`
+
+**Response (200 OK):**
+```json
+{
+  "message": "Category deleted successfully"
+}
+```
+
+---
+
+## 4. Brands
+
+### Get Brands
+- **Endpoint**: `/brands`
+- **Method**: `GET`
+- **Headers**: `Authorization: Bearer {token}`
+
+**Response (200 OK):**
+```json
+{
+  "message": "get data successfully",
+  "brand": [
+    {
+      "id": 1,
+      "brand_name": "...",
+      "cate_id": 1,
+      "user_id": 1
+    }
+  ]
+}
+```
+
+### Add Brand
+- **Endpoint**: `/add-brand`
+- **Method**: `POST`
+- **Headers**: `Authorization: Bearer {token}`
+
+**Request Body:**
+```json
+{
+  "brand_name": "string (required, max:50)",
+  "cate_id": "integer (required)"
+}
+```
+
+**Response (201 Created):**
+```json
+{
+  "message": "Brand created successfully",
+  "brand": { ... }
+}
+```
+
+### Update Brand
+- **Endpoint**: `/update-brand/{id}`
+- **Method**: `POST`
+- **Headers**: `Authorization: Bearer {token}`
+
+**Request Body:**
+```json
+{
+  "brand_name": "string (required, max:50)",
+  "cate_id": "integer (required)"
+}
+```
+
+**Response (200 OK):**
+```json
+{
+  "message": "Brand updated successfully",
+  "brand": { ... }
+}
+```
+
+### Delete Brand
+- **Endpoint**: `/delete-brand/{id}`
+- **Method**: `DELETE`
+- **Headers**: `Authorization: Bearer {token}`
+
+**Response (200 OK):**
+```json
+{
+  "message": "Brand deleted successfully"
+}
+```
+
+---
+
+## 5. Products
+
+### Get Products
+- **Endpoint**: `/products`
+- **Method**: `GET`
+- **Headers**: `Authorization: Bearer {token}`
+
+**Response (200 OK):**
+```json
+{
+  "message": "get data successfully",
+  "product": [
+    {
+      "id": 1,
+      "pro_name": "...",
+      "qty": 10,
+      "price": 100.0,
+      "description": "...",
+      "image": "url",
+      "cate_id": 1,
+      "brand_id": 1,
+      "user_id": 1
+    }
+  ]
+}
+```
+
+### Add Product
+- **Endpoint**: `/add-product`
+- **Method**: `POST`
+- **Headers**: `Authorization: Bearer {token}`, `Content-Type: multipart/form-data`
+
+**Request Body (form-data):**
+- `pro_name`: string (required, max:50)
+- `qty`: integer (required)
+- `price`: numeric (required)
+- `description`: string (required)
+- `image`: file (required, image jpeg/png/jpg/gif max:2048)
+- `cate_id`: integer (required, exists in categories)
+- `brand_id`: integer (required, exists in brands)
+
+**Response (201 Created):**
+```json
+{
+  "message": "Product created successfully",
+  "product": { ... }
+}
+```
+
+### Update Product
+- **Endpoint**: `/update-product/{id}`
+- **Method**: `POST`
+- **Headers**: `Authorization: Bearer {token}`, `Content-Type: multipart/form-data`
+
+**Request Body (form-data):**
+- `pro_name`: string (required, max:50)
+- `qty`: integer (required)
+- `price`: numeric (required)
+- `description`: string (required)
+- `image`: file (required, image jpeg/png/jpg/gif max:2048)
+- `cate_id`: integer (required, exists in categories)
+- `brand_id`: integer (required, exists in brands)
+
+**Response (200 OK):**
+```json
+{
+  "message": "Product updated successfully",
+  "product": { ... }
+}
+```
+
+### Delete Product
+- **Endpoint**: `/delete-product/{id}`
+- **Method**: `DELETE`
+- **Headers**: `Authorization: Bearer {token}`
+
+**Response (200 OK):**
+```json
+{
+  "message": "Product deleted successfully"
+}
+```
