@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - ApexStore</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: '#2563eb',
+            brandDark: '#1d4ed8'
+          }
+        }
+      }
+    }
+  </script>
+</head>
+
+<body class="bg-gray-50 text-gray-800 flex flex-col min-h-screen">
+
+  <main class="flex-1 flex flex-col items-center justify-center py-12 px-4 sm:px-6 lg:px-8 bg-gray-50">
+    <div class="max-w-md w-full mb-6">
+      <a href="index.html"
+        class="inline-flex items-center text-sm font-medium text-gray-500 hover:text-brand transition">
+        <i class="fa-solid fa-arrow-left mr-2"></i> Back to Home
+      </a>
+    </div>
+
+    <div class="max-w-md w-full bg-white p-8 rounded-2xl shadow-xl border border-gray-100 relative overflow-hidden">
+      <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-brand to-indigo-500"></div>
+
+      <div class="text-center mb-8 mt-2">
+        <div
+          class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-blue-50 text-brand mb-4 shadow-sm">
+          <i class="fa-solid fa-user text-2xl"></i>
+        </div>
+        <h2 class="text-3xl font-extrabold text-gray-900">Welcome Back</h2>
+        <p class="text-gray-500 mt-2 text-sm">Please sign in to your ApexStore account</p>
+      </div>
+
+      <form id="loginForm" class="space-y-6">
+        <div id="loginMessage" class="hidden rounded-lg p-3 text-sm font-semibold transition-all"></div>
+        <div>
+          <label class="block text-sm font-semibold text-gray-700 mb-1.5">Email Address</label>
+          <div class="relative">
+            <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
+              <i class="fa-regular fa-envelope text-gray-400"></i>
+            </div>
+            <input type="email" id="email" required
+              class="block w-full pl-10 pr-3 py-2.5 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand focus:border-brand text-sm transition-shadow"
+              placeholder="you@example.com">
+          </div>
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between mb-1.5">
+            <label class="block text-sm font-semibold text-gray-700">Password</label>
+            <a href="#" class="text-sm font-medium text-brand hover:text-brandDark transition">Forgot password?</a>
+          </div>
+          <div class="relative">
+            <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
+              <i class="fa-solid fa-lock text-gray-400"></i>
+            </div>
+            <input type="password" id="passwordField" required
+              class="block w-full pl-10 pr-10 py-2.5 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand focus:border-brand text-sm transition-shadow"
+              placeholder="••••••••">
+            <button type="button" id="togglePassword"
+              class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-gray-400 hover:text-gray-600 focus:outline-none">
+              <i class="fa-solid fa-eye" id="eyeIcon"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="flex items-center">
+          <input id="remember-me" type="checkbox"
+            class="h-4 w-4 text-brand focus:ring-brand border-gray-300 rounded cursor-pointer">
+          <label for="remember-me" class="ml-2 block text-sm text-gray-700 cursor-pointer">Remember me for 30
+            days</label>
+        </div>
+
+        <button type="submit"
+          class="w-full flex justify-center py-3 px-4 border border-transparent rounded-xl shadow-sm text-sm font-bold text-white bg-brand hover:bg-brandDark focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand transition-all transform hover:-translate-y-0.5">
+          Sign In
+        </button>
+      </form>
+
+      <div class="mt-8 text-center text-sm border-t border-gray-100 pt-6">
+        <span class="text-gray-500">Don't have an account?</span>
+        <a href="register.html" class="font-bold text-brand hover:text-brandDark transition ml-1">Sign up now</a>
+      </div>
+    </div>
+  </main>
+
+
+
+  <script>
+    $(document).ready(function () {
+      // Toggle password visibility
+      $('#togglePassword').on('click', function () {
+        const passwordField = $('#passwordField');
+        const isPassword = passwordField.attr('type') === 'password';
+        passwordField.attr('type', isPassword ? 'text' : 'password');
+        $('#eyeIcon').toggleClass('fa-eye fa-eye-slash');
+      });
+
+      // Safe JWT Payload Decoder
+      function decodeToken(token) {
+        try {
+          const base64Url = token.split('.')[1];
+          if (!base64Url) return null;
+
+          // Replace URL-safe characters with base64 characters
+          let base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
+
+          // Pad string with '=' to make length a multiple of 4
+          while (base64.length % 4) {
+            base64 += '=';
+          }
+
+          // Decode base64 and escape URI component
+          const jsonPayload = decodeURIComponent(
+            Array.prototype.map.call(atob(base64), function (c) {
+              return '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2);
+            }).join('')
+          );
+
+          return JSON.parse(jsonPayload);
+        } catch (err) {
+          console.error('JWT Decode Error:', err);
+          return null;
+        }
+      }
+
+      $('#loginForm').on('submit', function (e) {
+        e.preventDefault();
+
+        const email = $('#email').val().trim();
+        const password = $('#passwordField').val();
+        const messageDiv = $('#loginMessage');
+        const submitBtn = $(this).find('button[type="submit"]');
+
+        messageDiv.addClass('hidden').removeClass('bg-green-100 text-green-700 bg-red-100 text-red-700');
+        submitBtn.prop('disabled', true).text('Signing In...');
+
+        $.ajax({
+          url: 'http://127.0.0.1:8000/api/auth/login',
+          type: 'POST',
+          contentType: 'application/json',
+          dataType: 'json', // Ensures jQuery automatically parses JSON response
+          data: JSON.stringify({ email: email, password: password }),
+          success: function (response) {
+            console.log('API Response:', response);
+
+            // Ensure response is an object if backend sent text
+            let data = response;
+            if (typeof data === 'string') {
+              try {
+                data = JSON.parse(data);
+              } catch (e) {
+                console.error('Could not parse response string into JSON:', e);
+              }
+            }
+
+            if (!data || !data.access_token) {
+              submitBtn.prop('disabled', false).text('Sign In');
+              messageDiv.removeClass('hidden').addClass('bg-red-100 text-red-700').text('No access token in server response.');
+              return;
+            }
+
+            // 1. Save tokens
+            localStorage.setItem('access_token', data.access_token);
+            if (data.refresh_token) {
+              localStorage.setItem('refresh_token', data.refresh_token);
+            }
+
+            // 2. Decode payload
+            const payload = decodeToken(data.access_token);
+            console.log('Decoded Payload:', payload);
+
+            if (payload) {
+              localStorage.setItem('user', JSON.stringify(payload));
+              messageDiv.removeClass('hidden').addClass('bg-green-100 text-green-700').text('Login successful! Redirecting...');
+
+              // 3. Determine redirect target
+              const userRole = (payload.role || '').toLowerCase();
+              const targetUrl = userRole === 'admin' ? 'admin.html' : 'index.html';
+
+              console.log('Redirecting to:', targetUrl);
+
+              setTimeout(function () {
+                // Using window.location.replace prevents the user from looping back via Back button
+                window.location.replace(targetUrl);
+              }, 800);
+
+            } else {
+              submitBtn.prop('disabled', false).text('Sign In');
+              messageDiv.removeClass('hidden').addClass('bg-red-100 text-red-700').text('Failed to decode token.');
+            }
+          },
+          error: function (xhr, status, error) {
+            console.error('AJAX Error:', status, error, xhr.responseText);
+            submitBtn.prop('disabled', false).text('Sign In');
+
+            let errorMsg = 'Login failed. Please check your connection or credentials.';
+            if (xhr.responseJSON && (xhr.responseJSON.error || xhr.responseJSON.message)) {
+              errorMsg = xhr.responseJSON.error || xhr.responseJSON.message;
+            }
+
+            messageDiv.removeClass('hidden').addClass('bg-red-100 text-red-700').text(errorMsg);
+          }
+        });
+      });
+    });
+  </script>
+</body>
+
+</html>

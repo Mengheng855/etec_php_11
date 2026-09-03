@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard - ApexStore</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: '#2563eb',
+            brandDark: '#1d4ed8'
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-800 flex h-screen overflow-hidden font-sans">
+  
+  <!-- Sidebar Navigation -->
+  <aside class="w-64 bg-slate-900 text-white flex-shrink-0 flex flex-col transition-all duration-300 z-20">
+    <div class="h-16 flex items-center px-6 border-b border-slate-800 bg-slate-950">
+      <div class="flex items-center gap-2">
+        <div class="bg-brand text-white p-1.5 rounded-lg font-bold text-lg leading-none shadow-lg shadow-brand/20">
+          <i class="fa-solid fa-bolt"></i>
+        </div>
+        <span class="font-bold text-xl tracking-tight">Apex<span class="text-brand">Admin</span></span>
+      </div>
+    </div>
+    
+    <div class="flex-1 overflow-y-auto py-6 hide-scrollbar">
+      <div class="px-4 mb-4 text-xs font-semibold text-slate-500 uppercase tracking-wider">Main Menu</div>
+      <nav class="space-y-1.5 px-3">
+        <a href="admin.html" class="flex items-center gap-3 px-3 py-2.5 bg-brand text-white rounded-xl shadow-md shadow-brand/20 group">
+          <i class="fa-solid fa-chart-pie w-5 text-center"></i>
+          <span class="font-semibold">Dashboard</span>
+        </a>
+        <a href="admin-products.html" class="flex items-center gap-3 px-3 py-2.5 text-slate-400 hover:bg-slate-800 hover:text-white rounded-xl transition group">
+          <i class="fa-solid fa-box-open w-5 text-center group-hover:text-brand transition"></i>
+          <span class="font-medium">Products</span>
+        </a>
+        <a href="admin-categories.html" class="flex items-center gap-3 px-3 py-2.5 text-slate-400 hover:bg-slate-800 hover:text-white rounded-xl transition group">
+          <i class="fa-solid fa-layer-group w-5 text-center group-hover:text-brand transition"></i>
+          <span class="font-medium">Categories</span>
+        </a>
+        <a href="admin-brands.html" class="flex items-center gap-3 px-3 py-2.5 text-slate-400 hover:bg-slate-800 hover:text-white rounded-xl transition group">
+          <i class="fa-solid fa-tags w-5 text-center group-hover:text-brand transition"></i>
+          <span class="font-medium">Brands</span>
+        </a>
+      </nav>
+
+      <div class="px-4 mt-8 mb-4 text-xs font-semibold text-slate-500 uppercase tracking-wider">Management</div>
+      <nav class="space-y-1.5 px-3">
+        <a href="admin-users.html" class="flex items-center gap-3 px-3 py-2.5 text-slate-400 hover:bg-slate-800 hover:text-white rounded-xl transition group">
+          <i class="fa-solid fa-users w-5 text-center group-hover:text-brand transition"></i>
+          <span class="font-medium">Users</span>
+        </a>
+        <a href="#" class="flex items-center gap-3 px-3 py-2.5 text-slate-400 hover:bg-slate-800 hover:text-white rounded-xl transition group flex-1">
+          <i class="fa-solid fa-cart-shopping w-5 text-center group-hover:text-brand transition"></i>
+          <span class="font-medium">Orders</span>
+          <span class="bg-red-500 text-white text-xs font-bold px-2 py-0.5 rounded-full ml-auto">3</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="p-4 border-t border-slate-800 bg-slate-950">
+      <a href="index.html" class="flex items-center gap-3 px-3 py-2.5 text-slate-400 hover:text-white hover:bg-slate-800 rounded-xl transition">
+        <i class="fa-solid fa-store w-5 text-center"></i>
+        <span class="font-medium">Storefront</span>
+      </a>
+      <a href="#" class="flex items-center gap-3 px-3 py-2.5 text-slate-400 hover:text-red-400 hover:bg-slate-800 rounded-xl transition mt-1">
+        <i class="fa-solid fa-arrow-right-from-bracket w-5 text-center"></i>
+        <span class="font-medium">Logout</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- Main Content Wrapper -->
+  <div class="flex-1 flex flex-col h-screen overflow-hidden">
+    
+    <!-- Top Header -->
+    <header class="h-16 bg-white border-b border-slate-200 flex items-center justify-between px-6 lg:px-8 flex-shrink-0 z-10 shadow-sm">
+      <div class="flex items-center">
+        <button class="text-slate-500 hover:text-brand md:hidden mr-4">
+          <i class="fa-solid fa-bars text-xl"></i>
+        </button>
+        <h2 class="text-xl font-bold text-slate-800 hidden sm:block">Dashboard Overview</h2>
+      </div>
+      
+      <div class="flex items-center gap-5">
+        <!-- Search -->
+        <div class="relative hidden lg:block">
+          <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 transform -translate-y-1/2 text-slate-400"></i>
+          <input type="text" placeholder="Search anything..." class="pl-10 pr-4 py-2 border border-slate-300 bg-slate-50 rounded-xl text-sm focus:outline-none focus:border-brand focus:ring-2 focus:ring-brand/20 focus:bg-white transition-all w-72">
+        </div>
+        
+        <!-- Notifications -->
+        <button class="relative text-slate-500 hover:text-brand transition p-2 bg-slate-50 rounded-full border border-slate-200 hover:border-brand/30">
+          <i class="fa-regular fa-bell text-lg"></i>
+          <span class="absolute top-0 right-0 w-2.5 h-2.5 bg-red-500 rounded-full border-2 border-white"></span>
+        </button>
+        
+        <div class="h-8 w-px bg-slate-200 hidden sm:block"></div>
+        
+        <!-- Profile -->
+        <div class="flex items-center gap-3 cursor-pointer hover:bg-slate-50 p-1.5 pr-3 rounded-xl transition border border-transparent hover:border-slate-200">
+          <img src="https://ui-avatars.com/api/?name=Admin+User&background=2563eb&color=fff" alt="Admin" class="w-9 h-9 rounded-full border-2 border-white shadow-sm">
+          <div class="hidden sm:block">
+            <p class="text-sm font-bold text-slate-800 leading-tight">Admin User</p>
+            <p class="text-xs text-slate-500 font-medium">Super Admin</p>
+          </div>
+          <i class="fa-solid fa-chevron-down text-xs text-slate-400 ml-1 hidden sm:block"></i>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Dashboard Scrollable Area -->
+    <main class="flex-1 overflow-x-hidden overflow-y-auto bg-slate-50 p-6 lg:p-8">
+      
+      <!-- Welcome Message -->
+      <div class="mb-8">
+        <h1 class="text-2xl font-bold text-slate-900">Welcome back, Admin! 👋</h1>
+        <p class="text-slate-500 mt-1">Here is what's happening with your store today.</p>
+      </div>
+
+      <!-- Stats Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+        
+        <!-- Stat Card 1 -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 hover:shadow-md transition">
+          <div class="flex justify-between items-start">
+            <div>
+              <p class="text-sm font-semibold text-slate-500 mb-1">Total Revenue</p>
+              <h3 class="text-3xl font-extrabold text-slate-900">$24,590</h3>
+            </div>
+            <div class="w-12 h-12 rounded-xl bg-green-50 flex items-center justify-center text-green-600 border border-green-100">
+              <i class="fa-solid fa-sack-dollar text-xl"></i>
+            </div>
+          </div>
+          <div class="mt-4 flex items-center text-sm">
+            <span class="text-green-600 font-bold flex items-center bg-green-50 px-2 py-0.5 rounded-md"><i class="fa-solid fa-arrow-trend-up mr-1.5"></i> +12.5%</span>
+            <span class="text-slate-400 ml-3 font-medium">from last month</span>
+          </div>
+        </div>
+
+        <!-- Stat Card 2 -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 hover:shadow-md transition">
+          <div class="flex justify-between items-start">
+            <div>
+              <p class="text-sm font-semibold text-slate-500 mb-1">Total Orders</p>
+              <h3 class="text-3xl font-extrabold text-slate-900">1,245</h3>
+            </div>
+            <div class="w-12 h-12 rounded-xl bg-brand/10 flex items-center justify-center text-brand border border-brand/20">
+              <i class="fa-solid fa-bag-shopping text-xl"></i>
+            </div>
+          </div>
+          <div class="mt-4 flex items-center text-sm">
+            <span class="text-green-600 font-bold flex items-center bg-green-50 px-2 py-0.5 rounded-md"><i class="fa-solid fa-arrow-trend-up mr-1.5"></i> +8.2%</span>
+            <span class="text-slate-400 ml-3 font-medium">from last month</span>
+          </div>
+        </div>
+
+        <!-- Stat Card 3 -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 hover:shadow-md transition">
+          <div class="flex justify-between items-start">
+            <div>
+              <p class="text-sm font-semibold text-slate-500 mb-1">Total Products</p>
+              <h3 class="text-3xl font-extrabold text-slate-900">452</h3>
+            </div>
+            <div class="w-12 h-12 rounded-xl bg-purple-50 flex items-center justify-center text-purple-600 border border-purple-100">
+              <i class="fa-solid fa-box-open text-xl"></i>
+            </div>
+          </div>
+          <div class="mt-4 flex items-center text-sm">
+            <span class="text-slate-600 font-bold flex items-center bg-slate-100 px-2 py-0.5 rounded-md"><i class="fa-solid fa-minus mr-1.5"></i> 0.0%</span>
+            <span class="text-slate-400 ml-3 font-medium">from last month</span>
+          </div>
+        </div>
+
+        <!-- Stat Card 4 -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 hover:shadow-md transition">
+          <div class="flex justify-between items-start">
+            <div>
+              <p class="text-sm font-semibold text-slate-500 mb-1">Active Users</p>
+              <h3 class="text-3xl font-extrabold text-slate-900">8,549</h3>
+            </div>
+            <div class="w-12 h-12 rounded-xl bg-orange-50 flex items-center justify-center text-orange-600 border border-orange-100">
+              <i class="fa-solid fa-users text-xl"></i>
+            </div>
+          </div>
+          <div class="mt-4 flex items-center text-sm">
+            <span class="text-green-600 font-bold flex items-center bg-green-50 px-2 py-0.5 rounded-md"><i class="fa-solid fa-arrow-trend-up mr-1.5"></i> +4.6%</span>
+            <span class="text-slate-400 ml-3 font-medium">from last month</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Main Content Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        
+        <!-- Recent Orders Table -->
+        <div class="lg:col-span-2 bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+          <div class="px-6 py-5 border-b border-slate-100 flex justify-between items-center bg-white">
+            <h3 class="text-lg font-bold text-slate-900">Recent Orders</h3>
+            <button class="text-sm font-bold text-brand hover:text-brandDark transition bg-blue-50 hover:bg-blue-100 px-3 py-1.5 rounded-lg">View All</button>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-slate-50/50 text-slate-500 text-xs uppercase tracking-wider font-semibold">
+                  <th class="px-6 py-4">Order ID</th>
+                  <th class="px-6 py-4">Customer</th>
+                  <th class="px-6 py-4">Date</th>
+                  <th class="px-6 py-4">Total</th>
+                  <th class="px-6 py-4">Status</th>
+                  <th class="px-6 py-4 text-right">Action</th>
+                </tr>
+              </thead>
+              <tbody class="text-sm divide-y divide-slate-100">
+                <tr class="hover:bg-slate-50 transition">
+                  <td class="px-6 py-4 font-bold text-slate-900">#ORD-00123</td>
+                  <td class="px-6 py-4 font-medium text-slate-700">John Doe</td>
+                  <td class="px-6 py-4 text-slate-500">Oct 24, 2026</td>
+                  <td class="px-6 py-4 font-bold text-slate-900">$129.99</td>
+                  <td class="px-6 py-4">
+                    <span class="px-2.5 py-1 rounded-md text-xs font-bold bg-green-100 text-green-700 border border-green-200">Completed</span>
+                  </td>
+                  <td class="px-6 py-4 text-right">
+                    <button class="text-slate-400 hover:text-brand w-8 h-8 rounded-lg hover:bg-blue-50 transition"><i class="fa-solid fa-ellipsis-vertical"></i></button>
+                  </td>
+                </tr>
+                <tr class="hover:bg-slate-50 transition">
+                  <td class="px-6 py-4 font-bold text-slate-900">#ORD-00124</td>
+                  <td class="px-6 py-4 font-medium text-slate-700">Jane Smith</td>
+                  <td class="px-6 py-4 text-slate-500">Oct 24, 2026</td>
+                  <td class="px-6 py-4 font-bold text-slate-900">$499.00</td>
+                  <td class="px-6 py-4">
+                    <span class="px-2.5 py-1 rounded-md text-xs font-bold bg-blue-100 text-brand border border-blue-200">Processing</span>
+                  </td>
+                  <td class="px-6 py-4 text-right">
+                    <button class="text-slate-400 hover:text-brand w-8 h-8 rounded-lg hover:bg-blue-50 transition"><i class="fa-solid fa-ellipsis-vertical"></i></button>
+                  </td>
+                </tr>
+                <tr class="hover:bg-slate-50 transition">
+                  <td class="px-6 py-4 font-bold text-slate-900">#ORD-00125</td>
+                  <td class="px-6 py-4 font-medium text-slate-700">Robert Johnson</td>
+                  <td class="px-6 py-4 text-slate-500">Oct 23, 2026</td>
+                  <td class="px-6 py-4 font-bold text-slate-900">$85.00</td>
+                  <td class="px-6 py-4">
+                    <span class="px-2.5 py-1 rounded-md text-xs font-bold bg-yellow-100 text-yellow-700 border border-yellow-200">Pending</span>
+                  </td>
+                  <td class="px-6 py-4 text-right">
+                    <button class="text-slate-400 hover:text-brand w-8 h-8 rounded-lg hover:bg-blue-50 transition"><i class="fa-solid fa-ellipsis-vertical"></i></button>
+                  </td>
+                </tr>
+                <tr class="hover:bg-slate-50 transition">
+                  <td class="px-6 py-4 font-bold text-slate-900">#ORD-00126</td>
+                  <td class="px-6 py-4 font-medium text-slate-700">Emily Davis</td>
+                  <td class="px-6 py-4 text-slate-500">Oct 23, 2026</td>
+                  <td class="px-6 py-4 font-bold text-slate-900">$1,299.00</td>
+                  <td class="px-6 py-4">
+                    <span class="px-2.5 py-1 rounded-md text-xs font-bold bg-green-100 text-green-700 border border-green-200">Completed</span>
+                  </td>
+                  <td class="px-6 py-4 text-right">
+                    <button class="text-slate-400 hover:text-brand w-8 h-8 rounded-lg hover:bg-blue-50 transition"><i class="fa-solid fa-ellipsis-vertical"></i></button>
+                  </td>
+                </tr>
+                <tr class="hover:bg-slate-50 transition">
+                  <td class="px-6 py-4 font-bold text-slate-900">#ORD-00127</td>
+                  <td class="px-6 py-4 font-medium text-slate-700">Michael Wilson</td>
+                  <td class="px-6 py-4 text-slate-500">Oct 22, 2026</td>
+                  <td class="px-6 py-4 font-bold text-slate-900">$45.00</td>
+                  <td class="px-6 py-4">
+                    <span class="px-2.5 py-1 rounded-md text-xs font-bold bg-red-100 text-red-700 border border-red-200">Cancelled</span>
+                  </td>
+                  <td class="px-6 py-4 text-right">
+                    <button class="text-slate-400 hover:text-brand w-8 h-8 rounded-lg hover:bg-blue-50 transition"><i class="fa-solid fa-ellipsis-vertical"></i></button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Top Products -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+          <div class="px-6 py-5 border-b border-slate-100">
+            <h3 class="text-lg font-bold text-slate-900">Top Products</h3>
+          </div>
+          <div class="p-6">
+            <ul class="space-y-6">
+              <li class="flex items-center gap-4">
+                <img src="https://images.unsplash.com/photo-1546868871-7041f2a55e12?w=100&auto=format&fit=crop&q=60" alt="Product" class="w-12 h-12 rounded-xl object-cover border border-slate-100">
+                <div class="flex-1 min-w-0">
+                  <p class="text-sm font-bold text-slate-900 truncate">Series 8 Smart Watch</p>
+                  <p class="text-xs font-medium text-slate-500 mt-0.5">124 Sales</p>
+                </div>
+                <div class="text-right">
+                  <p class="text-sm font-bold text-slate-900">$399.00</p>
+                </div>
+              </li>
+              <li class="flex items-center gap-4">
+                <img src="https://images.unsplash.com/photo-1583394838336-acd977736f90?w=100&auto=format&fit=crop&q=60" alt="Product" class="w-12 h-12 rounded-xl object-cover border border-slate-100">
+                <div class="flex-1 min-w-0">
+                  <p class="text-sm font-bold text-slate-900 truncate">Wireless ANC Headphones</p>
+                  <p class="text-xs font-medium text-slate-500 mt-0.5">98 Sales</p>
+                </div>
+                <div class="text-right">
+                  <p class="text-sm font-bold text-slate-900">$249.99</p>
+                </div>
+              </li>
+              <li class="flex items-center gap-4">
+                <img src="https://images.unsplash.com/photo-1516961642265-531546e84af2?w=100&auto=format&fit=crop&q=60" alt="Product" class="w-12 h-12 rounded-xl object-cover border border-slate-100">
+                <div class="flex-1 min-w-0">
+                  <p class="text-sm font-bold text-slate-900 truncate">EOS R5 Mirrorless</p>
+                  <p class="text-xs font-medium text-slate-500 mt-0.5">45 Sales</p>
+                </div>
+                <div class="text-right">
+                  <p class="text-sm font-bold text-slate-900">$3,899.00</p>
+                </div>
+              </li>
+              <li class="flex items-center gap-4">
+                <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=100&auto=format&fit=crop&q=60" alt="Product" class="w-12 h-12 rounded-xl object-cover border border-slate-100">
+                <div class="flex-1 min-w-0">
+                  <p class="text-sm font-bold text-slate-900 truncate">Air Max 270</p>
+                  <p class="text-xs font-medium text-slate-500 mt-0.5">112 Sales</p>
+                </div>
+                <div class="text-right">
+                  <p class="text-sm font-bold text-slate-900">$150.00</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+      
+    </main>
+  </div>
+
+  <style>
+    /* Hide scrollbar for sidebar */
+    .hide-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .hide-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</body>
+</html>
